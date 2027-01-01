@@ -98,3 +98,4 @@ nav{gap:2px;padding-inline:max(4px,calc((100% - 860px)/2))}nav button{font-size:
 .ftx>.plain{display:flex;justify-content:space-between;gap:12px;align-items:center}.ftx span{overflow-wrap:anywhere}.ftx small{display:block;font-size:14px;color:var(--soft);font-weight:400}.ftx b{white-space:nowrap}
 .fed{display:grid;gap:8px;padding:8px 0 16px}.fed label{font-weight:800}
 #v-finanze summary{cursor:pointer}.fset{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center;padding:6px 0;font-weight:600}.fset input{text-align:right}
+.main2{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.fsub{padding-left:14px;border-left:3px solid var(--line)}#fMiss{padding-bottom:0}

@@ -1,6 +1,6 @@
 // Budget and expenses. This file holds no personal amounts, names or shops:
 // budgets and sorting rules come from the user's own private file, or are set in the app.
-import {$, esc, data, load, store, put, del, find, toast, today, parseDay, ymd, go, DAY} from './core.js';
+import {$, esc, data, load, store, put, del, find, toast, today, parseDay, ymd, go, importAll, DAY} from './core.js';
 import {rows, movements} from './xlsx.js';
 
 const PRESET = [['casa', '🏠', 'Casa'], ['spesa', '🛒', 'Supermercato'], ['salute', '🩺', 'Salute'], ['fuori', '🍽️', 'Ristoranti e bar'], ['shop', '🛍️', 'Shopping'], ['auto', '🚗', 'Auto e trasporti'],
@@ -12,7 +12,7 @@ const eur = (n, d = 2) => n.toLocaleString('it-IT', {minimumFractionDigits: d, m
 const short = n => eur(n, Math.abs(n % 1) < .005 ? 0 : 2);
 const num = s => { const t = String(s).trim().replace(/\s|€/g, ''), n = +(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); return t && Number.isFinite(n) && n >= 0 && n < 1e6 ? Math.round(n * 100) / 100 : null; };
 const set = () => data.finset[0] || {id: 'fin', updated: 0, start: 27, cats: PRESET};
-const st = {per: null, cat: null, tx: null, form: false};
+const st = {per: null, cat: null, tx: null, form: false, round: false};
 
 // --- PIN. A screen lock for this section: only a salted hash is kept, and it never goes into a backup.
 const K_PIN = 'mmle-pin';
@@ -30,7 +30,7 @@ export function guard() {
   back = 'backup'; go('finanze'); toast('Il backup contiene anche le finanze: prima scrivi il PIN');
   return false;
 }
-export function lock() { open = false; first = ''; Object.assign(st, {per: null, cat: null, tx: null, form: false}); $('fMsg').textContent = ''; $('fPin').value = ''; $('fForget').hidden = false; $('fErase').hidden = true; render(); }
+export function lock() { open = false; first = ''; Object.assign(st, {per: null, cat: null, tx: null, form: false, round: false}); $('fMsg').textContent = ''; $('fPin').value = ''; $('fForget').hidden = false; $('fErase').hidden = true; render(); }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now(); else if (open && Date.now() - hiddenAt > 3 * 6e4) lock();
 });
@@ -114,13 +114,19 @@ function txRow(t) {
    ${t.src === 'bank' ? `<label for="fLike">Per ricordarla, usa questa parola</label><input id="fLike" value="${esc(name.replace(/^bonifico a /i, '').split(/[*\d]/)[0].trim().toLowerCase() || name.toLowerCase())}">` : ''}
    <div class="row"><button class="main" data-fone="${esc(t.id)}">Solo questo</button>${t.src === 'bank' ? `<button data-fall="${esc(t.id)}">Questo e tutti i simili</button>` : `<button data-fdel="${esc(t.id)}">Elimina</button>`}</div></div>`}</li>`;
 }
+// The bank saves the change of every card payment with a row of its own: shown as one row that opens.
+const isRound = t => t.src === 'bank' && /^arrotondamento/i.test(t.op);
+function txRows(l) {
+  const r = l.filter(isRound); if (r.length < 2) return l.map(txRow).join('');
+  return `<li class="ftx"><button class="plain" data-fround="1" aria-expanded="${st.round}"><span>🐷 Arrotondamenti del mese<small>${r.length} movimenti, tocca per ${st.round ? 'chiuderli' : 'vederli'}</small></span><b>${eur(-sum(r)).replace(/^-/, '+')}</b></button>${st.round ? `<ul class="fsub">${r.map(txRow).join('')}</ul>` : ''}</li>` + l.filter(t => !isRound(t)).map(txRow).join('');
+}
 function bar(c, l, used, budget) {
   const k = budget ? used / budget : used > 0 ? 2 : 0, save = c.kind === 'save', left = Math.round((budget - used) * 100) / 100;
   const cls = save || k === 1 ? 'ok' : k > 1 ? 'over' : k >= .8 ? 'near' : 'ok', on = st.cat === c.id;
   const say = !budget ? (used ? 'nessun budget' : '') : save ? (left > 0 ? `mancano ${short(left)}` : 'fatto') : left < 0 ? `superato di ${short(-left)}` : left === 0 ? 'usato tutto' : k >= .8 ? `quasi finito, restano ${short(left)}` : `restano ${short(left)}`;
   const mine = l.filter(t => t.c === c.id);
   return `<li class="fcat ${cls}"><button class="plain" data-fcat="${esc(c.id)}" aria-expanded="${on}"><span class="top"><b>${esc(c.icon)} ${esc(c.name)}</b><span>${short(used)}${budget ? ' di ' + short(budget) : ''}</span></span>
-  <i aria-hidden="true"><u style="width:${Math.min(100, Math.max(0, k * 100))}%"></u></i><small>${say}</small></button>${on ? `<ul>${mine.slice(0, 150).map(txRow).join('') || '<li>Nessun movimento.</li>'}</ul>` : ''}</li>`;
+  <i aria-hidden="true"><u style="width:${Math.min(100, Math.max(0, k * 100))}%"></u></i><small>${say}</small></button>${on ? `<ul>${txRows(mine.slice(0, 300)) || '<li>Nessun movimento.</li>'}</ul>` : ''}</li>`;
 }
 export function home() {
   if (!open) return '<p>Protette dal PIN.</p>';
@@ -142,9 +148,13 @@ export function render() {
   const days = Math.round((parseDay(p.to) - parseDay(today())) / DAY) + 1, pay = sum(l.filter(t => t.c === 'stip')), extra = sum(l.filter(t => t.c === 'in'));
   const year = all.filter(t => t.day >= period(p.year * 12).from && t.day <= period(p.year * 12 + 11).to), todo = l.filter(t => t.c === 'todo'), oldest = all.at(-1)?.day;
   $('fTop').innerHTML = `<div class="top fnav"><button data-fper="${i - 1}" aria-label="Mese precedente"${!oldest || p.from <= oldest ? ' disabled' : ''}>‹</button><div><b>${p.name}</b><small>${dm(p.from)} – ${dm(p.to)}</small></div><button data-fper="${i + 1}" aria-label="Mese successivo"${i >= now ? ' disabled' : ''}>›</button></div>
-   ${budget ? `<p class="fbig">${eur(Math.abs(left), 0)}</p><p>${left < 0 ? 'oltre il budget' : i === now ? `da spendere, circa ${eur(Math.max(0, left / days), 0)} al giorno per ${days === 1 ? '1 giorno' : days + ' giorni'}` : 'avanzati'}</p>` : '<p style="font-weight:800">Importa il tuo file del budget da Backup, oppure scrivi gli importi in fondo a questa pagina.</p>'}
+   ${budget ? `<p class="fbig">${eur(Math.abs(left), 0)}</p><p>${left < 0 ? 'oltre il budget' : i === now ? `da spendere, circa ${eur(Math.max(0, left / days), 0)} al giorno per ${days === 1 ? '1 giorno' : days + ' giorni'}` : 'avanzati'}</p>` : '<p style="font-weight:800">Il budget non c’è ancora.</p>'}
    ${pay || extra ? `<p>${pay ? `Stipendio ${eur(pay)}` : ''}${pay && extra ? ', ' : ''}${extra ? `altre entrate ${eur(extra)}` : ''}</p>` : ''}`;
-  $('fTodo').innerHTML = todo.length ? `<h2>Da sistemare (${todo.length})</h2><p>Non so in che categoria metterli. Tocca un movimento per sceglierla.</p><ul>${todo.map(txRow).join('')}</ul>` : '';
+  // Without sorting rules every movement ends up here: ask for the budget file first, and keep the list closed.
+  const bare = !data.finrule.length, nTodo = todo.length - Math.max(0, todo.filter(isRound).length - 1);
+  $('fMiss').hidden = !bare;
+  $('fTodo').innerHTML = !todo.length ? '' : bare ? `<details${$('fTodo').querySelector('details')?.open ? ' open' : ''}><summary class="gh">Da sistemare (${nTodo})</summary><ul>${txRows(todo)}</ul></details>` :
+    `<h2>Da sistemare (${nTodo})</h2><p>Non so in che categoria metterli. Tocca un movimento per sceglierla.</p><ul>${txRows(todo)}</ul>`;
   $('fBars').innerHTML = `<h2>Spese del mese</h2><ul>${by('spend').map(c => bar(c, l, spent(l, c.id), c.budget)).join('')}</ul>`;
   const sec = (h, x) => x ? `<h2 class="gh">${h}</h2><ul>${x}</ul>` : '', rest = id => l.filter(t => t.c === id);
   $('fOther').innerHTML = sec('Messi da parte', by('save').map(c => bar(c, l, spent(l, c.id), c.budget)).join('')) +
@@ -162,6 +172,7 @@ $('v-finanze').addEventListener('click', e => {
   const s = e.target.closest('button')?.dataset; if (!s) return;
   if (s.fper) { st.per = +s.fper; st.cat = st.tx = null; render(); }
   else if (s.fcat) { st.cat = st.cat === s.fcat ? null : s.fcat; st.tx = null; render(); }
+  else if (s.fround) { st.round = !st.round; st.tx = null; render(); }
   else if (s.ftx) { st.tx = st.tx === s.ftx ? null : s.ftx; render(); }
   else if (s.fdel) { st.tx = null; del('fin', s.fdel, 'Spesa eliminata'); }
   else if (s.fone) { const t = find('fin', s.fone), cat = $('fSel').value; if (t && cat !== 'todo') { st.tx = null; if (put('fin', {...t, cat, updated: Date.now()})) toast('Categoria salvata', () => put('fin', {...t, updated: Date.now()})); } else toast('Prima scegli una categoria'); }
@@ -186,6 +197,13 @@ $('fSetup').onchange = e => {
   const id = e.target.dataset.fb, n = e.target.value.trim() ? num(e.target.value) : 0, s = set(); if (id === undefined) return;
   if (n === null || (!id && (n < 1 || n > 31 || n % 1))) { toast(id ? 'Qui serve un importo' : 'Scrivi un giorno da 1 a 31'); return; }
   if (put('finset', id ? {...s, updated: Date.now(), cats: s.cats.map(c => c.id === id ? {...c, budget: n} : c)} : {...s, updated: Date.now(), start: n})) toast('Budget salvato');
+};
+$('fImp').onchange = async () => {
+  const f = $('fImp').files[0]; if (!f) return;
+  let n = -1; try { n = importAll(await f.text()); } catch {}
+  $('fImp').value = '';
+  if (n === -2) return;
+  toast(n < 0 || !data.finrule.length ? 'Questo non è il file del budget' : 'Budget importato: i movimenti sono divisi per categoria');
 };
 async function sha(s) { return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))).slice(0, 24); }
 $('fFile').onchange = async () => {
