@@ -149,10 +149,10 @@ export function render() {
   }
   const now = current(), i = Math.min(st.per ?? now, now), p = period(i), all = sorted(), l = inside(p, all), cats = set().cats, by = k => cats.filter(c => c.kind === k);
   const budget = by('spend').reduce((s, c) => s + c.budget, 0), used = [...by('spend'), TODO].reduce((s, c) => s + spent(l, c.id), 0), left = budget - used;
-  const days = Math.round((parseDay(p.to) - parseDay(today())) / DAY) + 1, pay = sum(l.filter(t => t.c === 'stip')), extra = sum(l.filter(t => t.c === 'in'));
+  const pay = sum(l.filter(t => t.c === 'stip')), extra = sum(l.filter(t => t.c === 'in'));
   const year = all.filter(t => t.day >= period(p.year * 12).from && t.day <= period(p.year * 12 + 11).to), todo = l.filter(t => t.c === 'todo'), oldest = all.at(-1)?.day;
   $('fTop').innerHTML = `<div class="top fnav"><button data-fper="${i - 1}" aria-label="Mese precedente"${!oldest || p.from <= oldest ? ' disabled' : ''}>‹</button><div><b>${p.name}</b><small>${dm(p.from)} – ${dm(p.to)}</small></div><button data-fper="${i + 1}" aria-label="Mese successivo"${i >= now ? ' disabled' : ''}>›</button></div>
-   ${budget ? `<p class="fbig">${eur(Math.abs(left), 0)}</p><p>${left < 0 ? 'oltre il budget' : i === now ? `da spendere, circa ${eur(Math.max(0, left / days), 0)} al giorno per ${days === 1 ? '1 giorno' : days + ' giorni'}` : 'avanzati'}</p>` : '<p style="font-weight:800">Il budget non c’è ancora.</p>'}
+   ${budget ? `<p class="fbig">${eur(Math.abs(left), 0)}</p><p>${left < 0 ? 'oltre il budget' : i === now ? 'da spendere questo mese' : 'avanzati'}, su ${eur(budget, 0)}</p>` : '<p style="font-weight:800">Il budget non c’è ancora.</p>'}
    ${pay || extra ? `<p>${pay ? `Stipendio ${eur(pay)}` : ''}${pay && extra ? ', ' : ''}${extra ? `altre entrate ${eur(extra)}` : ''}</p>` : ''}`;
   // Without sorting rules many movements end up here: ask for the budget file first, and keep the list closed.
   const bare = !data.finrule.length, nTodo = todo.length - Math.max(0, todo.filter(isRound).length - 1);
