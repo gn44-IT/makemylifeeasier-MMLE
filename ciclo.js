@@ -1,6 +1,6 @@
 // Period tracker. One record per day; predictions are plain averages of past cycles.
 import {$, esc, data, load, put, store, find, toast, today, ymd, parseDay, shortDay, dec} from './core.js';
-const FLOW = ['', 'Spotting', 'Leggero', 'Medio', 'Abbondante'];
+const FLOW = ['', 'Spotting', 'Leggero', 'Medio', 'Abbondante', 'Non specificato'];
 const SYM = ['crampi', 'mal di testa', 'mal di schiena', 'gonfiore', 'seno sensibile', 'acne', 'stanchezza', 'nausea', 'insonnia', 'più fame'];
 const MOOD = ['calma', 'energia', 'sbalzi d’umore', 'irritabilità', 'tristezza', 'ansia'];
 const AVG = 6, MIN = 15, MAX = 90;

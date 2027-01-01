@@ -21,7 +21,7 @@ const base = e => ({id: String(e.id || crypto.randomUUID()), updated: ts(e.updat
 export const ABC = ['a', 'b', 'feel', 'did', 'd'];
 // One cleaner per kind of record: whatever is read or restored goes through it.
 export const KINDS = {
-  cycle: e => day(e.day) ? {id: e.day, day: e.day, updated: ts(e.updated, 0), flow: [0, 1, 2, 3, 4].includes(e.flow) ? e.flow : 0, sym: (Array.isArray(e.sym) ? e.sym : []).filter(s => typeof s === 'string'), note: str(e.note)} : null,
+  cycle: e => day(e.day) && (e.flow || e.sym?.length || e.note) ? {id: e.day, day: e.day, updated: ts(e.updated, 0), flow: [0, 1, 2, 3, 4, 5].includes(e.flow) ? e.flow : 0, sym: (Array.isArray(e.sym) ? e.sym : []).filter(s => typeof s === 'string'), note: str(e.note)} : null,
   prefs: e => e.id === 'cycle' && e.len >= 15 && e.len <= 90 && e.per >= 1 && e.per <= 14 ? {id: 'cycle', updated: ts(e.updated, 0), len: Math.round(e.len), per: Math.round(e.per)} : null,
   entries(e) {
     if (ts(e.at, null) === null) return null;
