@@ -1,59 +1,75 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<title>Il mio diario ABC</title>
-<meta name="description" content="Diario dei pensieri ABC. I dati restano solo sul dispositivo.">
+<title>Il mio assistente</title>
+<meta name="description" content="Attività, allenamenti, ciclo, note e diario ABC. I dati restano solo sul dispositivo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="Diario ABC">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Assistente"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<style>
-@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:dark;--bg:#000;--ink:#fbf1ef;--dark:#1f1712;--soft:#b8a9a0;--line:#54463A;--field:#000;--a:#C75F71;--b:#F0B8B8;--c:#A2AE9D;--d:#54463A;--btn:#F0B8B8;--btnink:#1f1712}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(84px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
-h1{font-size:32px;line-height:1.05;margin:0}h2{font-size:22px;line-height:1.15;margin:0 0 8px}p{margin:0 0 12px;max-width:65ch}
-button,input,textarea,select{font:inherit;color:inherit}
-button{min-height:44px;border:1.5px solid currentColor;border-radius:10px;background:none;padding:8px 16px;font-weight:600;cursor:pointer}
-button.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-input,textarea,select{width:100%;min-height:44px;background:var(--field);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px}
-textarea{display:block;resize:vertical;min-height:84px;field-sizing:content;max-height:60vh}
-::placeholder{color:var(--soft);opacity:1}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.pad{padding:20px max(16px,calc((100% - 860px)/2))}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.note{background:var(--b);color:var(--dark);padding-block:12px}.note p{margin:0}
-.band{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding-block:18px}
-.big{font-size:84px;line-height:.8;font-weight:800;padding-top:4px}
-.A{--k:var(--a);--on:#fff}.B{--k:var(--b);--on:var(--dark)}.C{--k:var(--c);--on:var(--dark)}.D{--k:var(--d);--on:#fff}
-.band{background:var(--k);color:var(--on)}.band input,.band textarea{color:var(--ink);border-color:#000}.band :focus-visible{outline-color:var(--on)}.band.C{--btn:#000;--btnink:#fff}
-.band label,.lab{display:block;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:8px}.band .sub{margin-top:16px;font-size:16px}
-.opt{font-weight:400;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{padding:6px 13px}
-.chips [aria-pressed=true],.scale [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}.scale button{padding:0;font-size:18px}
-.ends{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
-@media(max-width:600px){.scale{grid-template-columns:repeat(6,minmax(0,1fr))}.band{grid-template-columns:44px minmax(0,1fr);gap:12px}.big{font-size:60px}}
-nav{position:fixed;inset:auto 0 0;display:flex;background:var(--bg);border-top:1.5px solid var(--ink);padding:6px max(8px,calc((100% - 860px)/2)) calc(6px + env(safe-area-inset-bottom,0px));gap:6px;z-index:5}
-nav button{flex:1;border-color:transparent;padding:8px 4px}nav [aria-current]{background:var(--btn);color:var(--btnink)}
-.toast{border:2px solid #000;position:fixed;left:50%;translate:-50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));background:var(--btn);color:var(--btnink);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:6}
-.day{font-size:18px;font-weight:800;margin:26px 0 8px}
-article{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-article header,article footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 14px}
-article header b{font-size:17px}article footer{justify-content:flex-end}
-.ln{display:grid;grid-template-columns:48px minmax(0,1fr);background:color-mix(in srgb,var(--k) 24%,#000)}.ln>b{display:grid;place-items:center;background:var(--k);color:var(--on);font-size:28px;line-height:1;font-weight:800}.ln>:last-child{padding:11px 14px}
-.ln p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.ln p+p{margin-top:6px}
-.meter{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap!important}.meter i{flex:0 0 min(150px,50%);height:12px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.meter i{background:#000}.meter i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
-.empty{display:grid;gap:0;border-radius:12px;overflow:hidden;margin-top:16px}
-section.blk{padding-block:22px;border-top:1.5px solid var(--line)}section.blk .row+.row,section.blk .row+p,section.blk p+.row{margin-top:12px}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head><body>
 <div id="warn" class="pad note" role="alert" hidden><p></p></div>
 <div id="inst" class="pad note" hidden><div class="top"><p></p><div class="row"><button id="instBtn" hidden>Installa</button><button id="instNo">Chiudi</button></div></div></div>
-<div id="remind" class="pad note" hidden><div class="top"><p>Hai voci che non sono ancora in un backup.</p><button id="goBackup">Fai il backup</button></div></div>
+<div id="remind" class="pad note" hidden><div class="top"><p>Hai dati che non sono ancora in un backup.</p><button data-go="backup">Fai il backup</button></div></div>
 
-<main id="v-log">
- <div class="pad top"><h1 id="formTitle">Nuova voce</h1>
+<main id="v-oggi">
+ <div class="pad top"><h1 id="todayT"></h1><button data-go="backup">Backup</button></div>
+ <section class="pad sec hub s-fare"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16.500 4.500 4.500 8-9"/></svg><div><div class="top"><h2>Da fare</h2><button class="mini" data-go="fare">Apri</button></div><form id="quick" class="row" autocomplete="off" style="flex-wrap:nowrap"><input id="quickT" placeholder="Aggiungi per oggi" aria-label="Aggiungi un’attività per oggi"><button class="main">Aggiungi</button></form><ul id="hFare" style="margin-top:8px"></ul></div></section>
+ <section class="pad sec hub s-sport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h12M7 9v14M3 12v8M25 9v14M29 12v8"/></svg><div><div class="top"><h2>Allenamenti</h2><button class="mini" data-go="sport">Apri</button></div><div id="hSport"></div></div></section>
+ <section class="pad sec hub s-ciclo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><div><div class="top"><h2>Ciclo</h2><button class="mini" data-go="ciclo">Apri</button></div><div id="hCiclo"></div></div></section>
+ <section class="pad sec hub s-note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v17l-7 7H6z"/><path d="M19 28v-7h7M11 11h10M11 16h7"/></svg><div><div class="top"><h2>Note</h2><button class="mini" data-go="note">Apri</button></div><ul id="hNote"></ul></div></section>
+ <section class="pad sec hub s-diario"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24 10 8l5 16M7 19h6M19 8h4a4 4 0 0 1 0 8h-4zM19 16h5a4 4 0 0 1 0 8h-5z"/></svg><div><div class="top"><h2>Diario ABC</h2><button class="mini" data-go="storico">Storico</button></div><button class="main" data-go="diario">Scrivi una voce</button></div></section>
+</main>
+
+<main id="v-fare" hidden>
+ <form id="tForm" class="pad sec s-fare" autocomplete="off"><h1 id="tTitle">Da fare</h1>
+  <input id="tText" placeholder="Cosa devo fare?" aria-label="Cosa devo fare">
+  <div class="row"><button type="button" data-due="0">Oggi</button><button type="button" data-due="1">Domani</button><button type="button" data-due="">Senza data</button><input id="tDue" type="date" aria-label="Data" style="width:auto"></div>
+  <div class="row"><button type="button" id="tStar">Importante</button><select id="tRep" aria-label="Ripetizione" style="width:auto"><option value="">Non si ripete</option><option value="day">Ogni giorno</option><option value="week">Ogni settimana</option><option value="month">Ogni mese</option></select></div>
+  <div class="row"><button class="main" id="tSave">Aggiungi</button><button type="button" id="tCancel" hidden>Annulla modifica</button></div></form>
+ <div class="pad" id="tList"></div>
+</main>
+
+<main id="v-sport" hidden>
+ <div class="pad sec s-sport"><h1>Allenamenti</h1><div id="week"></div><div class="row" style="margin-top:14px"><button class="main" id="wNew">Registra allenamento</button><button id="wAgain">Ripeti l’ultimo</button></div>
+ <form id="wForm" autocomplete="off" style="margin-top:20px" hidden><h2 id="wTitle">Nuovo allenamento</h2>
+  <div class="f row"><span id="wNow">Giorno: oggi</span><button type="button" id="wDayBtn">Cambia</button><input id="wDay" type="date" aria-label="Giorno" style="width:auto"></div>
+  <div class="f"><label for="wType">Tipo</label><input id="wType" placeholder="Tocca qui sotto o scrivi tu"><div class="chips" id="wTypes"></div></div>
+  <div class="f two"><div><label for="wMin">Minuti</label><input id="wMin" inputmode="numeric"></div><div><label for="wKm">Km (facoltativo)</label><input id="wKm" inputmode="decimal"></div></div>
+  <div class="f"><label>Esercizi (facoltativo)</label><div id="wEx"></div><datalist id="exNames"></datalist><button type="button" id="wAdd">Aggiungi esercizio</button></div>
+  <div class="f"><label id="wEffL">Fatica, 0–10 (facoltativo)</label><div class="scale" id="wEff" role="group" aria-labelledby="wEffL"></div></div>
+  <div class="f"><label for="wNote">Note (facoltativo)</label><textarea id="wNote"></textarea></div>
+  <div class="f row"><button class="main" id="wSave">Salva allenamento</button><button type="button" id="wCancel">Annulla</button></div></form></div>
+ <div class="pad" id="wList"></div>
+</main>
+
+<main id="v-note" hidden>
+ <form id="nForm" class="pad sec s-note" autocomplete="off"><h1 id="nTitle">Note</h1>
+  <textarea id="nText" placeholder="Scrivi una nota. La prima riga fa da titolo." aria-label="Testo della nota"></textarea>
+  <div class="row" id="nCol" role="radiogroup" aria-label="Colore"></div>
+  <div class="row"><button class="main" id="nSave">Salva nota</button><button type="button" id="nPin">In evidenza</button><button type="button" id="nCancel" hidden>Annulla modifica</button></div></form>
+ <div class="pad"><input id="nQ" type="search" placeholder="Cerca nelle note" aria-label="Cerca nelle note" style="margin-bottom:16px"><div id="nList"></div></div>
+</main>
+
+<main id="v-ciclo" hidden>
+ <div class="pad sec s-ciclo"><h1>Ciclo</h1><p id="cHead" style="font-size:24px;font-weight:800;line-height:1.15;margin-bottom:4px"></p><p id="cNext" style="font-weight:600;margin-bottom:16px"></p>
+  <div class="cal"><div class="top"><button type="button" id="cPrev" aria-label="Mese precedente">‹</button><b id="cMonth" aria-live="polite"></b><button type="button" id="cFwd" aria-label="Mese successivo">›</button></div><div id="cGrid"></div>
+  <div class="key"><span><i class="f3"></i>registrate</span><span><i class="est"></i>stimate</span><span><i class="dot"></i>sintomi o note</span></div></div></div>
+ <div class="pad" id="cDayForm"><div class="top"><h2 id="cDay" style="margin:0"></h2><button class="mini" id="cToday">Oggi</button></div><p style="margin:4px 0 0">Tocca un giorno del calendario. Ogni scelta si salva da sola.</p>
+  <div class="lab sub">Flusso</div><div class="chips" id="cFlow"></div>
+  <div class="lab sub">Sintomi</div><div class="chips" id="cSym"></div>
+  <div class="lab sub">Umore ed energia</div><div class="chips" id="cMood"></div>
+  <label class="lab sub" for="cNote">Note</label><textarea id="cNote"></textarea></div>
+ <div class="pad"><div id="cStats"></div>
+  <form id="cPrefs" autocomplete="off"><h2 class="gh">Durate abituali</h2><p>Si usano finché non ci sono abbastanza cicli registrati per fare una media.</p><div class="two" style="max-width:420px"><div><label for="cLen">Ciclo, giorni</label><input id="cLen" inputmode="numeric"></div><div><label for="cPer">Mestruazioni, giorni</label><input id="cPer" inputmode="numeric"></div></div><button style="margin-top:12px">Salva durate</button></form>
+  <p style="margin-top:26px;color:var(--soft)">Le date future sono stime basate sulle medie, non un metodo contraccettivo né un parere medico.</p></div>
+</main>
+
+<main id="v-diario" hidden>
+ <div class="pad"><div class="tabs"><button data-go="diario">Scrivi</button><button data-go="storico">Storico</button><button data-go="resoconto">Resoconto</button></div></div>
+ <div class="pad top" style="padding-top:0"><h1 id="formTitle">Nuova voce</h1>
   <div class="row"><span id="whenNow">Ora: quando salvi</span><button id="whenBtn">Cambia</button><input id="when" type="datetime-local" aria-label="Quando è successo" hidden style="width:auto"></div></div>
  <form id="form" autocomplete="off">
  <div class="pad band A"><div class="big" aria-hidden="true">A</div><div><label for="a">Cosa è successo</label><textarea id="a" placeholder="Solo i fatti: dove, chi, cosa"></textarea></div></div>
@@ -65,180 +81,32 @@ section.blk{padding-block:22px;border-top:1.5px solid var(--line)}section.blk .r
   <div class="lab sub" id="sl2">L’emozione adesso, 0–10 <span class="opt">(facoltativo)</span></div><div class="scale" id="scale2" role="group" aria-labelledby="sl2"></div><div class="ends"><span>0 per niente</span><span>10 al massimo</span></div><p id="shift" aria-live="polite" style="margin:8px 0 0;font-weight:800" hidden></p></div></div>
  <div class="pad row"><button class="main" id="save">Salva voce</button><button type="button" id="cancel" hidden>Annulla modifica</button><button type="button" id="clear">Svuota</button></div>
  </form>
+
 </main>
 
-<main id="v-history" class="pad" hidden>
- <div class="top" style="margin-bottom:14px"><h1>Storico</h1><span id="count"></span></div>
+<main id="v-storico" class="pad" hidden><div class="tabs"><button data-go="diario">Scrivi</button><button data-go="storico">Storico</button><button data-go="resoconto">Resoconto</button></div>
+ <div class="top" style="margin:18px 0 14px"><h1>Storico</h1><span id="count"></span></div>
  <input id="q" type="search" placeholder="Cerca nelle tue voci" aria-label="Cerca nelle tue voci">
  <div id="list"></div><button id="more" hidden>Mostra voci precedenti</button>
 </main>
 
-<main id="v-backup" class="pad" hidden>
- <h1 style="margin-bottom:18px">Condividi e fai il backup</h1>
- <section class="blk"><h2>Per la terapia</h2><p>Un resoconto leggibile con le tue voci in ordine A, B, C, D, da mostrare in seduta. Si apre in qualsiasi browser, da cui puoi anche stamparlo o salvarlo in PDF.</p>
-  <div class="row"><select id="range" aria-label="Quali voci" style="width:auto"><option value="7">Ultimi 7 giorni</option><option value="14">Ultimi 14 giorni</option><option value="30">Ultimi 30 giorni</option><option value="0">Tutte le voci</option></select><span id="rcount"></span></div>
-  <div class="row"><button class="main" id="report">Salva resoconto</button><button id="copyText">Copia come testo</button></div></section>
- <section class="blk"><h2>File di backup</h2><p>Le tue voci restano solo su questo dispositivo. Se elimini l’app, cancelli i dati del browser o cambi telefono, le perdi. Salva questo file in un posto sicuro circa una volta a settimana.</p><p id="last"></p>
-  <div class="row"><button class="main" id="backup">Salva backup</button><button id="copyBackup">Copia backup</button></div></section>
- <section class="blk"><h2>Ripristina</h2><p>Aggiunge le voci di un backup a quelle già presenti. Se una voce c’è in entrambi, resta quella modificata più di recente.</p>
-  <label class="lab" for="file" style="font-size:16px">Scegli un file di backup</label><input id="file" type="file" accept=".json,application/json">
-  <label class="lab" for="paste" style="font-size:16px;margin-top:14px">Oppure incolla un backup copiato</label><textarea id="paste"></textarea><div class="row" style="margin-top:10px"><button id="restore">Ripristina backup incollato</button></div></section>
- <section class="blk"><h2>Elimina tutto</h2><p>Toglie tutte le voci da questo browser. I file di backup che hai salvato restano dove sono.</p>
-  <div class="row"><button id="wipe">Elimina tutte le voci</button><button class="main" id="wipeYes" hidden>Sì, eliminale tutte</button><button id="wipeNo" hidden>No, tienile</button></div></section>
+<main id="v-resoconto" class="pad" hidden><div class="tabs"><button data-go="diario">Scrivi</button><button data-go="storico">Storico</button><button data-go="resoconto">Resoconto</button></div>
+ <h1 style="margin:18px 0 14px">Per la terapia</h1><p>Un resoconto leggibile delle sole voci ABC, da mostrare in seduta. Si apre in qualsiasi browser, da cui puoi anche stamparlo o salvarlo in PDF. Il resto dell’app non c’è.</p>
+  <div class="row" style="margin-bottom:12px"><select id="range" aria-label="Quali voci" style="width:auto"><option value="7">Ultimi 7 giorni</option><option value="14">Ultimi 14 giorni</option><option value="30">Ultimi 30 giorni</option><option value="0">Tutte le voci</option></select><span id="rcount"></span></div>
+  <div class="row"><button class="main" id="report">Salva resoconto</button><button id="copyText">Copia come testo</button></div>
 </main>
 
-<nav aria-label="Sezioni"><button data-v="log">Voce</button><button data-v="history">Storico</button><button data-v="backup">Backup</button></nav>
+<main id="v-backup" class="pad" hidden>
+ <h1 style="margin-bottom:18px">Backup</h1>
+ <section class="blk"><h2>File di backup</h2><p>Contiene tutto: attività, allenamenti, ciclo, note e diario ABC. I tuoi dati restano solo su questo dispositivo: se elimini l’app, cancelli i dati del browser o cambi telefono, li perdi. Salva questo file in un posto privato circa una volta a settimana.</p><p id="last"></p>
+  <div class="row"><button class="main" id="backup">Salva backup</button><button id="copyBackup">Copia backup</button></div></section>
+ <section class="blk"><h2>Ripristina</h2><p>Aggiunge il contenuto di un backup a quello già presente. Se qualcosa c’è in entrambi, resta la versione modificata più di recente. Funzionano anche i vecchi backup del diario.</p>
+  <label class="lab" for="file" style="font-size:16px">Scegli un file di backup</label><input id="file" type="file" accept=".json,application/json">
+  <label class="lab" for="paste" style="font-size:16px;margin-top:14px">Oppure incolla un backup copiato</label><textarea id="paste"></textarea><div class="row" style="margin-top:10px"><button id="restore">Ripristina backup incollato</button></div></section>
+ <section class="blk"><h2>Elimina tutto</h2><p>Toglie attività, allenamenti, ciclo, note e voci ABC da questo dispositivo. I file di backup che hai salvato restano dove sono.</p>
+  <div class="row"><button id="wipe">Elimina tutti i dati</button><button class="main" id="wipeYes" hidden>Sì, elimina tutto</button><button id="wipeNo" hidden>No, tieni tutto</button></div></section>
+</main>
+
+<nav aria-label="Sezioni"><button data-go="oggi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/><path d="M13 27v-8h6v8"/></svg><span>Oggi</span></button><button data-go="fare"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16.500 4.500 4.500 8-9"/></svg><span>Da fare</span></button><button data-go="sport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h12M7 9v14M3 12v8M25 9v14M29 12v8"/></svg><span>Sport</span></button><button data-go="ciclo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><span>Ciclo</span></button><button data-go="note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v17l-7 7H6z"/><path d="M19 28v-7h7M11 11h10M11 16h7"/></svg><span>Note</span></button><button data-go="diario"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24 10 8l5 16M7 19h6M19 8h4a4 4 0 0 1 0 8h-4zM19 16h5a4 4 0 0 1 0 8h-5z"/></svg><span>Diario</span></button></nav>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
-
-<script>
-{
-const $=i=>document.getElementById(i),KEY='abc-log-v1',DKEY='abc-log-draft',DAY=864e5;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const FIELDS=['a','b','feel','did','d'],FEEL=['ansia','tristezza','rabbia','paura','vergogna','colpa','dolore','solitudine','frustrazione','calma'];
-const blank=()=>({a:'',b:'',feel:'',did:'',d:'',n:null,n2:null,when:''});
-const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const localIn=t=>{const d=new Date(t);return ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
-const fday=t=>new Date(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const ftime=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-let db={entries:[],lastBackup:0},mem=false,st={draft:blank(),edit:null},shown=50,undo=null,timer;
-
-function warn(m){$('warn').hidden=!m;$('warn').firstElementChild.textContent=m||''}
-function clean(e){
-  if(!e||typeof e!=='object'||!Number.isFinite(e.at)||Math.abs(e.at)>8e15)return null;
-  const rate=n=>Number.isInteger(n)&&n>=0&&n<=10?n:null,o={id:String(e.id||crypto.randomUUID()),at:e.at,updated:Number.isFinite(e.updated)?e.updated:e.at,n:rate(e.n),n2:rate(e.n2)};
-  for(const f of FIELDS)o[f]=typeof e[f]==='string'?e[f]:'';
-  return o}
-// Always re-read before changing, so two open tabs don't overwrite each other.
-function load(){
-  if(mem)return;
-  let raw;
-  try{raw=localStorage.getItem(KEY)}catch{mem=true;warn('Questo browser blocca il salvataggio dei dati: le voci spariranno quando chiudi la pagina. Salva un backup prima di uscire, oppure usa una finestra normale (non in incognito).');return}
-  if(!raw){db={entries:[],lastBackup:0};return}
-  try{const o=JSON.parse(raw);if(!Array.isArray(o.entries))throw 0;db={entries:o.entries.map(clean).filter(Boolean),lastBackup:+o.lastBackup||0}}
-  catch{try{localStorage.setItem(KEY+'-damaged-'+Date.now(),raw);localStorage.removeItem(KEY)}catch{}
-    db={entries:[],lastBackup:0};warn('Non riesco a leggere le voci salvate. La copia danneggiata è rimasta in questo browser. Per continuare, ripristina l’ultimo backup.')}}
-function store(next){
-  if(!mem)try{localStorage.setItem(KEY,JSON.stringify(next))}catch{toast('Salvataggio non riuscito: la memoria di questo browser è piena o bloccata. Non è cambiato nulla.');return false}
-  db=next;refresh();return true}
-function keep(){try{localStorage.setItem(DKEY,JSON.stringify(st))}catch{}}
-function toast(m,u){clearTimeout(timer);undo=u||null;$('toast').hidden=false;$('toast').firstElementChild.textContent=m;$('toast').lastElementChild.hidden=!u;timer=setTimeout(()=>$('toast').hidden=true,u?9000:5000)}
-$('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
-
-// Entry form
-const cur=()=>st.edit||st.draft,words=()=>cur().feel.split(',').map(s=>s.trim()).filter(Boolean);
-$('chips').innerHTML=FEEL.map(f=>`<button type="button" data-f="${f}">${f}</button>`).join('');
-$('scale').innerHTML=$('scale2').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" data-n="${i}">${i}</button>`).join('');
-const SCALES=[['scale','n'],['scale2','n2']];
-function marks(){const w=words().map(s=>s.toLowerCase());
-  for(const b of $('chips').children)b.setAttribute('aria-pressed',w.includes(b.dataset.f));
-  for(const [i,k] of SCALES)for(const b of $(i).children)b.setAttribute('aria-pressed',cur()[k]===+b.dataset.n);
-  const {n,n2}=cur();$('shift').hidden=n===null||n2===null;$('shift').textContent=`Prima ${n}, adesso ${n2}`}
-function fill(){const c=cur();for(const f of FIELDS)$(f).value=c[f];
-  $('when').value=c.when;$('when').hidden=!c.when;$('whenNow').hidden=$('whenBtn').hidden=!!c.when;
-  $('formTitle').textContent=st.edit?'Modifica voce':'Nuova voce';$('save').textContent=st.edit?'Salva modifiche':'Salva voce';$('cancel').hidden=!st.edit;$('clear').hidden=!!st.edit;marks()}
-for(const f of FIELDS)$(f).addEventListener('input',()=>{cur()[f]=$(f).value;if(f==='feel')marks();keep()});
-$('chips').onclick=e=>{const f=e.target.dataset.f;if(!f)return;const w=words(),i=w.findIndex(x=>x.toLowerCase()===f);i<0?w.push(f):w.splice(i,1);$('feel').value=cur().feel=w.join(', ');marks();keep()};
-for(const [i,k] of SCALES)$(i).onclick=e=>{const n=e.target.dataset.n;if(n===undefined)return;cur()[k]=cur()[k]===+n?null:+n;marks();keep()};
-$('whenBtn').onclick=()=>{cur().when=localIn(Date.now());fill();keep();$('when').focus()};
-$('when').onchange=()=>{cur().when=$('when').value;fill();keep()};
-$('clear').onclick=()=>{const old=st.draft;st.draft=blank();fill();keep();toast('Campi svuotati',()=>{st.draft=old;fill();keep()})};
-$('cancel').onclick=()=>{st.edit=null;fill();keep();go('history')};
-$('form').onsubmit=e=>{e.preventDefault();const c=cur();
-  if(!FIELDS.some(f=>c[f].trim())&&c.n===null&&c.n2===null){toast('Prima scrivi qualcosa');$('a').focus();return}
-  load();const now=Date.now(),old=st.edit&&db.entries.find(x=>x.id===c.id);
-  let at=c.when?new Date(c.when).getTime():now;if(!Number.isFinite(at))at=now;
-  if(old&&localIn(old.at)===c.when)at=old.at;
-  const en={id:c.id||crypto.randomUUID(),at,updated:now,n:c.n,n2:c.n2};for(const f of FIELDS)en[f]=c[f].trim();
-  if(!store({...db,entries:[...db.entries.filter(x=>x.id!==en.id),en]}))return;
-  if(st.edit)st.edit=null;else st.draft=blank();
-  fill();keep();try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
-  $('q').value='';go('history');toast(mem?'Salvata finché non chiudi la pagina':'Salvata su questo dispositivo')};
-
-// History
-const sorted=()=>[...db.entries].sort((x,y)=>y.at-x.at);
-const meter=(n,l)=>n===null?'':`<p class="meter"><i style="--w:${n*10}%"></i>${n}/10${l}</p>`;
-const lines=e=>[['A','A',e.a?`<p>${esc(e.a)}</p>`:''],['B','B',e.b?`<p>${esc(e.b)}</p>`:''],
- ['C','C',(e.feel?`<p>${esc(e.feel)}</p>`:'')+meter(e.n,'')+(e.did?`<p>${esc(e.did)}</p>`:'')],['D','D',(e.d?`<p>${esc(e.d)}</p>`:'')+meter(e.n2,' adesso')]]
- .filter(l=>l[2]).map(l=>`<div class="ln ${l[0]}"><b>${l[1]}</b><div>${l[2]}</div></div>`).join('');
-function byDay(es,foot){let day='';return es.map(e=>{const d=fday(e.at),h=d===day?'':`<div class="day">${esc(d)}</div>`;day=d;
-  return h+`<article><header><b>${esc(ftime(e.at))}</b></header>${lines(e)}${foot?`<footer>${e.d?'':`<button data-add="${esc(e.id)}">Aggiungi D</button>`}<button data-edit="${esc(e.id)}">Modifica</button><button data-del="${esc(e.id)}">Elimina</button></footer>`:''}</article>`}).join('')}
-function refresh(){
-  const q=$('q').value.trim().toLowerCase(),all=sorted(),hit=q?all.filter(e=>(FIELDS.map(f=>e[f]).join(' ')+' '+fday(e.at)).toLowerCase().includes(q)):all;
-  $('count').textContent=all.length?(q?hit.length+' di ':'')+all.length+(all.length===1?' voce':' voci'):'';
-  $('q').hidden=!all.length;
-  $('list').innerHTML=hit.length?byDay(hit.slice(0,shown),true):all.length?'<p style="margin-top:20px">Nessuna voce corrisponde alla ricerca.</p>':
-   `<div class="empty">${[['A','Cosa è successo'],['B','Cosa ho pensato'],['C','Cosa ho provato e fatto'],['D','Un altro modo di vederla']].map(x=>`<div class="ln ${x[0]}"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div><p style="margin:16px 0">Le tue voci appariranno qui, dalla più recente.</p><button class="main" data-new>Scrivi la prima</button>`;
-  $('more').hidden=hit.length<=shown;
-  const r=inRange().length;$('rcount').textContent=r+(r===1?' voce':' voci');$('report').disabled=$('copyText').disabled=!r;
-  $('last').textContent=db.lastBackup?'Ultimo backup: '+fday(db.lastBackup):'Nessun backup salvato finora.';
-  const un=all.filter(e=>e.updated>db.lastBackup);
-  $('remind').hidden=!un.length||Date.now()-(db.lastBackup||Math.min(...un.map(e=>e.updated)))<7*DAY||view()==='backup'}
-$('q').oninput=()=>{shown=50;refresh()};$('more').onclick=()=>{shown+=50;refresh()};
-$('list').onclick=ev=>{const s=ev.target.dataset;
-  if('new'in s)return go('log');
-  const id=s.edit||s.add||s.del;if(!id)return;load();const e=db.entries.find(x=>x.id===id);if(!e)return refresh();
-  if(s.del){if(store({...db,entries:db.entries.filter(x=>x.id!==id)})){if(st.edit?.id===id){st.edit=null;fill();keep()}
-    toast('Voce eliminata',()=>{load();store({...db,entries:[...db.entries.filter(x=>x.id!==id),e]})})}return}
-  st.edit={...e,when:localIn(e.at)};fill();keep();go('log');if(s.add)$('d').focus()};
-
-// Export
-function inRange(){const n=+$('range').value;if(!n)return sorted();const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n+1);return sorted().filter(e=>e.at>=+d)}
-$('range').onchange=refresh;
-async function saveFile(filename,data,type){
-  try{
-    // On phones the share sheet is the reliable way to keep a file from an installed app.
-    const f=new File([data],filename,{type});
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')throw{code:'declined'}}
-    const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);return true
-  }catch(e){toast(e?.code==='declined'?'Non salvato':e?.code==='rate_limited'?'Aspetta un momento e riprova':'Qui non si possono salvare file. Usa il pulsante Copia e incolla in una nota privata.');return false}}
-async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Questo browser ha bloccato la copia')}}
-const json=()=>JSON.stringify({app:'abc-log',version:1,exported:new Date().toISOString(),entries:sorted()},null,1);
-$('backup').onclick=async()=>{load();const t=Date.now();if(await saveFile('abc-backup-'+ymd(new Date())+'.json',json(),'application/json')){load();if(store({...db,lastBackup:t}))toast('Backup inviato al dispositivo. Controlla che sia tra i tuoi file.')}};
-$('copyBackup').onclick=()=>{load();copy(json(),'Backup copiato. Incollalo in un posto privato.')};
-$('copyText').onclick=()=>{load();copy(inRange().reverse().map(e=>[fday(e.at)+', '+ftime(e.at),e.a&&'A. Cosa è successo: '+e.a,e.b&&'B. Cosa ho pensato: '+e.b,(e.feel||e.n!==null)&&'C. Cosa ho provato: '+[e.feel,e.n!==null&&e.n+'/10'].filter(Boolean).join(' '),e.did&&'C. Cosa ho fatto: '+e.did,e.d&&'D. Un altro modo di vederla: '+e.d,e.n2!==null&&'D. L’emozione adesso: '+e.n2+'/10'].filter(Boolean).join('\n')).join('\n\n'),'Testo copiato')};
-$('report').onclick=()=>{load();const es=inRange().reverse();if(!es.length)return refresh();
-  const row=(k,l,v)=>v?`<div class="l ${k}"><b>${k}</b><div><small>${l}</small><p>${esc(v)}</p></div></div>`:'';
-  const body=es.map(e=>`<article><h2>${esc(fday(e.at))}, ${esc(ftime(e.at))}</h2>${row('A','Cosa è successo',e.a)}${row('B','Cosa ho pensato',e.b)}${row('C','Cosa ho provato',[e.feel,e.n!==null&&e.n+'/10'].filter(Boolean).join(' · '))}${row('C','Cosa ho fatto',e.did)}${row('D','Un altro modo di vederla',e.d)}${row('D','L’emozione adesso',e.n2===null?'':(e.n===null?'':'Prima '+e.n+'/10, adesso ')+e.n2+'/10')}</article>`).join('');
-  saveFile('abc-resoconto-'+ymd(new Date())+'.html',`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resoconto ABC</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#33291f;background:#fff;max-width:760px;margin:0 auto;padding:24px 16px}h1{margin:0}h2{font-size:18px;margin:28px 0 8px}article{break-inside:avoid}.l{display:flex;gap:14px;padding:8px 14px;border-left:14px solid var(--k);background:var(--t);-webkit-print-color-adjust:exact;print-color-adjust:exact}.l>b{font-size:26px;line-height:1.2;width:24px}.l p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.l div{min-width:0}small{font-size:13px}.A{--k:#C75F71;--t:#f4e0e3}.B{--k:#F0B8B8;--t:#fcf0f0}.C{--k:#A2AE9D;--t:#ebeeea}.D{--k:#54463A;--t:#dedad7}</style></head><body><h1>Resoconto ABC</h1><p>Da ${esc(fday(es[0].at))} a ${esc(fday(es[es.length-1].at))}, ${es.length} ${es.length===1?'voce':'voci'}</p>${body}</body></html>`,'text/html').then(ok=>ok&&toast('Resoconto inviato al dispositivo'))};
-
-// Restore
-function restore(t){let o;try{o=JSON.parse(t)}catch{}
-  const inc=(Array.isArray(o?.entries)?o.entries:[]).map(clean).filter(Boolean);
-  if(!inc.length){toast('Non è un backup del diario ABC, oppure non contiene voci');return false}
-  load();const m=new Map(db.entries.map(e=>[e.id,e]));let n=0;
-  for(const e of inc){const h=m.get(e.id);if(!h||e.updated>h.updated){m.set(e.id,e);n++}}
-  if(!store({...db,entries:[...m.values()]}))return false;
-  toast(n?n+(n===1?' voce ripristinata':' voci ripristinate'):'Tutto il contenuto del backup è già qui');return true}
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{restore(await f.text())}catch{toast('Non riesco a leggere quel file')}$('file').value=''};
-$('restore').onclick=()=>{if(restore($('paste').value))$('paste').value=''};
-const ask=y=>{$('wipe').hidden=y;$('wipeYes').hidden=$('wipeNo').hidden=!y};
-$('wipe').onclick=()=>ask(true);$('wipeNo').onclick=()=>ask(false);
-$('wipeYes').onclick=()=>{ask(false);if(store({entries:[],lastBackup:0})){
-  try{for(const k of Object.keys(localStorage))if(k.startsWith(KEY+'-damaged-'))localStorage.removeItem(k)}catch{}
-  st={draft:blank(),edit:null};fill();keep();toast('Tutte le voci eliminate')}};
-
-// Views
-function view(){const h=location.hash.slice(1);return ['log','history','backup'].includes(h)?h:'log'}
-function show(){const v=view();for(const x of ['log','history','backup'])$('v-'+x).hidden=x!==v;
-  for(const b of document.querySelectorAll('nav button'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');load();refresh();ask(false)}
-function go(v){if(view()!==v)location.hash=v;show();scrollTo(0,0)}
-addEventListener('hashchange',show);addEventListener('storage',e=>{if(e.key===KEY){load();refresh()}});
-document.querySelector('nav').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);$('goBackup').onclick=()=>go('backup');
-function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem(DKEY))}catch{}
-  const fix=x=>{const o=blank();for(const k of [...FIELDS,'when'])if(typeof x?.[k]==='string')o[k]=x[k];for(const k of ['n','n2'])if(Number.isInteger(x?.[k]))o[k]=x[k];if(x?.id)o.id=x.id;return o};
-  if(s)st={draft:fix(s.draft),edit:s.edit?.id?fix(s.edit):null};
-  fill();show();if(d?.v&&d.v!==view())go(d.v)}
-start();
-
-// Install and offline
-const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let prompt=null,hide=false;try{hide=localStorage.getItem('abc-log-noinstall')==='1'}catch{}
-const inst=m=>{$('inst').hidden=false;$('inst').querySelector('p').textContent=m};
-if(ios&&!standalone&&!hide)inst('Prima di iniziare a scrivere, installa l’app: in Safari tocca Condividi, poi “Aggiungi alla schermata Home”. L’app installata tiene le sue voci separate da quelle di Safari.');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;if(!hide){inst('Puoi installare il diario come app, e usarlo anche senza internet.');$('instBtn').hidden=false}});
-$('instBtn').onclick=async()=>{$('inst').hidden=true;await prompt?.prompt();prompt=null};
-$('instNo').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('abc-log-noinstall','1')}catch{}};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-</script></body></html>
+</body></html>

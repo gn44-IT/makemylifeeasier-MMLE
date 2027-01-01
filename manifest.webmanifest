@@ -1,6 +1,6 @@
 {
-  "name": "Il mio diario ABC",
-  "short_name": "Diario ABC",
+  "name": "Il mio assistente",
+  "short_name": "Assistente",
   "lang": "it",
   "id": "./",
   "start_url": "./",
@@ -12,5 +12,12 @@
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Da fare", "url": "./#fare", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Allenamenti", "url": "./#sport", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Ciclo", "url": "./#ciclo", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Nuova nota", "url": "./#note", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Voce ABC", "url": "./#diario", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
   ]
 }
