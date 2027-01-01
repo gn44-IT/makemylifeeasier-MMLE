@@ -39,7 +39,7 @@ addEventListener('storage', () => { load(); refresh(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); refresh(); } });
 document.addEventListener('click', e => { const g = e.target.closest?.('[data-go]'); if (g) go(g.dataset.go); });
 
-$('backup').onclick = async () => { load(); const t = Date.now(); if (await saveFile('assistente-backup-' + today() + '.json', exportAll(), 'application/json')) { load(); if (store({lastBackup: t})) toast('Backup inviato al dispositivo. Controlla che sia tra i tuoi file.'); } };
+$('backup').onclick = async () => { load(); const t = Date.now(); if (await saveFile('heyme-backup-' + today() + '.json', exportAll(), 'application/json')) { load(); if (store({lastBackup: t})) toast('Backup inviato al dispositivo. Controlla che sia tra i tuoi file.'); } };
 $('copyBackup').onclick = () => { load(); copy(exportAll(), 'Backup copiato. Incollalo in un posto privato.'); };
 function restore(t) {
   const n = importAll(t);
@@ -60,7 +60,7 @@ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform 
 let prompt = null, hide = false; try { hide = localStorage.getItem('abc-log-noinstall') === '1'; } catch {}
 const inst = m => { $('inst').hidden = false; $('inst').querySelector('p').textContent = m; };
 if (ios && !standalone && !hide) inst('Prima di iniziare a scrivere, installa l’app: in Safari tocca Condividi, poi “Aggiungi alla schermata Home”. L’app installata tiene i suoi dati separati da quelli di Safari.');
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if (!hide) { inst('Puoi installare l’assistente come app, e usarlo anche senza internet.'); $('instBtn').hidden = false; } });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if (!hide) { inst('Puoi installare HeyMe come app, e usarlo anche senza internet.'); $('instBtn').hidden = false; } });
 $('instBtn').onclick = async () => { $('inst').hidden = true; await prompt?.prompt(); prompt = null; };
 $('instNo').onclick = () => { $('inst').hidden = true; try { localStorage.setItem('abc-log-noinstall', '1'); } catch {} };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,4 +1,4 @@
-# makemylifeeasier-MMLE: Il mio assistente
+# makemylifeeasier-MMLE: HeyMe
 
 App web installabile (PWA) con attività, allenamenti, ciclo, note e diario ABC.
 

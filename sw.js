@@ -1,7 +1,7 @@
 // Caches the app's own files only. Your data lives in localStorage and never passes through here.
 // RAISE THE VERSION WITH EVERY CHANGE to any file below: all files are then replaced together,
 // and the new version shows the next time the app is opened.
-const CACHE = 'diario-abc-v4';
+const CACHE = 'diario-abc-v5';
 const FILES = ['./', 'style.css', 'app.js', 'core.js', 'fare.js', 'sport.js', 'ciclo.js', 'note.js', 'diario.js', 'manifest.webmanifest', 'figtree.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));

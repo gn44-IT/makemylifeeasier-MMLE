@@ -1,6 +1,6 @@
 {
-  "name": "Il mio assistente",
-  "short_name": "Assistente",
+  "name": "HeyMe",
+  "short_name": "HeyMe",
   "lang": "it",
   "id": "./",
   "start_url": "./",
