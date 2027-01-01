@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>HeyMe</title>
-<meta name="description" content="Attività, allenamenti, ciclo, note e diario ABC. I dati restano solo sul dispositivo.">
+<meta name="description" content="Attività, allenamenti, ciclo, note, finanze e diario ABC. I dati restano solo sul dispositivo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><meta name="referrer" content="no-referrer">
@@ -20,6 +20,7 @@
  <section class="pad sec hub s-sport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h12M7 9v14M3 12v8M25 9v14M29 12v8"/></svg><div><div class="top"><h2>Allenamenti</h2><button class="mini" data-go="sport">Apri</button></div><div id="hSport"></div></div></section>
  <section class="pad sec hub s-ciclo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><div><div class="top"><h2>Ciclo</h2><button class="mini" data-go="ciclo">Apri</button></div><div id="hCiclo"></div></div></section>
  <section class="pad sec hub s-note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v17l-7 7H6z"/><path d="M19 28v-7h7M11 11h10M11 16h7"/></svg><div><div class="top"><h2>Note</h2><button class="mini" data-go="note">Apri</button></div><ul id="hNote"></ul></div></section>
+ <section class="pad sec hub s-fin"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.500 11.500a6 6 0 1 0 0 9M8.500 14.500h8M8.500 17.500h7"/></svg><div><div class="top"><h2>Finanze</h2><button class="mini" data-go="finanze">Apri</button></div><div id="hFin"></div></div></section>
  <section class="pad sec hub s-diario"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24 10 8l5 16M7 19h6M19 8h4a4 4 0 0 1 0 8h-4zM19 16h5a4 4 0 0 1 0 8h-5z"/></svg><div><div class="top"><h2>Diario ABC</h2><button class="mini" data-go="storico">Storico</button></div><button class="main" data-go="diario">Scrivi una voce</button></div></section>
 </main>
 
@@ -51,6 +52,22 @@
   <div class="row" id="nCol" role="radiogroup" aria-label="Colore"></div>
   <div class="row"><button class="main" id="nSave">Salva nota</button><button type="button" id="nPin">In evidenza</button><button type="button" id="nCancel" hidden>Annulla modifica</button></div></form>
  <div class="pad"><input id="nQ" type="search" placeholder="Cerca nelle note" aria-label="Cerca nelle note" style="margin-bottom:16px"><div id="nList"></div></div>
+</main>
+
+<main id="v-finanze" hidden>
+ <form id="fLock" class="pad sec s-fin" autocomplete="off"><h1 id="fLockT"></h1><p id="fLockP">Serve ad aprire questa sezione e a salvare i backup. Resta solo su questo telefono: se lo dimentichi non si può recuperare.</p>
+  <label class="lab" for="fPin">PIN, da 4 a 8 cifre</label><div class="row"><input id="fPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="width:150px;font-size:22px;letter-spacing:.2em"><button class="main">Continua</button></div><p id="fMsg" role="alert" style="margin-top:10px;font-weight:800"></p>
+  <div id="fForgetBox"><button type="button" class="mini" id="fForget">PIN dimenticato</button><div id="fErase" hidden><p>Posso solo eliminare le finanze e il PIN da questo telefono. Il resto dell’app resta com’è. Poi puoi importare di nuovo il file del budget e l’Excel.</p><div class="row"><button type="button" id="fEraseYes">Elimina le finanze</button><button type="button" class="main" id="fEraseNo">Annulla</button></div></div></div></form>
+ <div id="fMain" hidden>
+  <div class="pad sec s-fin"><h1>Finanze</h1><div id="fTop"></div>
+   <div class="row"><button class="main" id="fAddBtn" aria-controls="fAdd">Aggiungi spesa</button><label class="btn2">Carica Excel<input id="fFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>
+   <form id="fAdd" autocomplete="off" hidden><div class="two"><div><label for="fAmt">Quanto, €</label><input id="fAmt" inputmode="decimal"></div><div><label for="fDay">Giorno</label><input id="fDay" type="date"></div></div>
+    <div class="f"><label for="fCat">Categoria</label><select id="fCat"></select></div><div class="f"><label for="fNote">Per cosa (facoltativo)</label><input id="fNote"></div>
+    <label class="chk"><input id="fCash" type="checkbox" checked> Pagata in contanti</label><button class="main">Salva spesa</button></form></div>
+  <div class="pad" id="fTodo"></div><div class="pad" id="fBars"></div><div class="pad" id="fOther"></div>
+  <div class="pad"><details><summary class="gh">Modifica il budget</summary><div id="fSetup"></div></details>
+   <h2 class="gh">PIN e privacy</h2><p>L’Excel viene letto su questo telefono e non viene inviato a nessuno. Il PIN nasconde la sezione, ma non cifra i dati: tieni anche il blocco schermo del telefono.</p><div class="row"><button id="fLockNow">Blocca adesso</button><button id="fNewPin">Cambia PIN</button></div></div>
+ </div>
 </main>
 
 <main id="v-ciclo" hidden>
@@ -99,15 +116,15 @@
 
 <main id="v-backup" class="pad" hidden>
  <h1 style="margin-bottom:18px">Backup</h1>
- <section class="blk"><h2>File di backup</h2><p>Contiene tutto: attività, allenamenti, ciclo, note e diario ABC. I tuoi dati restano solo su questo dispositivo: se elimini l’app, cancelli i dati del browser o cambi telefono, li perdi. Salva questo file in un posto privato circa una volta a settimana.</p><p id="last"></p>
+ <section class="blk"><h2>File di backup</h2><p>Contiene tutto: attività, allenamenti, ciclo, note, finanze e diario ABC. I tuoi dati restano solo su questo dispositivo: se elimini l’app, cancelli i dati del browser o cambi telefono, li perdi. Salva questo file in un posto privato circa una volta a settimana.</p><p id="last"></p>
   <div class="row"><button class="main" id="backup">Salva backup</button><button id="copyBackup">Copia backup</button></div></section>
  <section class="blk"><h2>Ripristina</h2><p>Aggiunge il contenuto di un backup a quello già presente. Se qualcosa c’è in entrambi, resta la versione modificata più di recente. Funzionano anche i vecchi backup del diario.</p>
   <label class="lab" for="file" style="font-size:16px">Scegli un file di backup</label><input id="file" type="file" accept=".json,application/json">
   <label class="lab" for="paste" style="font-size:16px;margin-top:14px">Oppure incolla un backup copiato</label><textarea id="paste"></textarea><div class="row" style="margin-top:10px"><button id="restore">Ripristina backup incollato</button></div></section>
- <section class="blk"><h2>Elimina tutto</h2><p>Toglie attività, allenamenti, ciclo, note e voci ABC da questo dispositivo. I file di backup che hai salvato restano dove sono.</p>
+ <section class="blk"><h2>Elimina tutto</h2><p>Toglie attività, allenamenti, ciclo, note, finanze e voci ABC da questo dispositivo. I file di backup che hai salvato restano dove sono.</p>
   <div class="row"><button id="wipe">Elimina tutti i dati</button><button class="main" id="wipeYes" hidden>Sì, elimina tutto</button><button id="wipeNo" hidden>No, tieni tutto</button></div></section>
 </main>
 
-<nav aria-label="Sezioni"><button data-go="oggi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/><path d="M13 27v-8h6v8"/></svg><span>Oggi</span></button><button data-go="fare"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16.500 4.500 4.500 8-9"/></svg><span>Da fare</span></button><button data-go="sport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h12M7 9v14M3 12v8M25 9v14M29 12v8"/></svg><span>Sport</span></button><button data-go="ciclo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><span>Ciclo</span></button><button data-go="note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v17l-7 7H6z"/><path d="M19 28v-7h7M11 11h10M11 16h7"/></svg><span>Note</span></button><button data-go="diario"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24 10 8l5 16M7 19h6M19 8h4a4 4 0 0 1 0 8h-4zM19 16h5a4 4 0 0 1 0 8h-5z"/></svg><span>Diario</span></button></nav>
+<nav aria-label="Sezioni"><button data-go="oggi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/><path d="M13 27v-8h6v8"/></svg><span>Oggi</span></button><button data-go="fare"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16.500 4.500 4.500 8-9"/></svg><span>Da fare</span></button><button data-go="sport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h12M7 9v14M3 12v8M25 9v14M29 12v8"/></svg><span>Sport</span></button><button data-go="ciclo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><span>Ciclo</span></button><button data-go="note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v17l-7 7H6z"/><path d="M19 28v-7h7M11 11h10M11 16h7"/></svg><span>Note</span></button><button data-go="finanze"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.500 11.500a6 6 0 1 0 0 9M8.500 14.500h8M8.500 17.500h7"/></svg><span>Finanze</span></button><button data-go="diario"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24 10 8l5 16M7 19h6M19 8h4a4 4 0 0 1 0 8h-4zM19 16h5a4 4 0 0 1 0 8h-5z"/></svg><span>Diario</span></button></nav>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>Annulla</button></div>
 </body></html>

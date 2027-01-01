@@ -4,9 +4,10 @@ import * as fare from './fare.js';
 import * as sport from './sport.js';
 import * as note from './note.js';
 import * as ciclo from './ciclo.js';
+import * as finanze from './finanze.js';
 import * as diario from './diario.js';
 
-const VIEWS = ['oggi', 'fare', 'sport', 'ciclo', 'note', 'diario', 'storico', 'resoconto', 'backup'];
+const VIEWS = ['oggi', 'fare', 'sport', 'ciclo', 'note', 'finanze', 'diario', 'storico', 'resoconto', 'backup'];
 // Addresses used by the first, diary-only version
 const OLD = {log: 'diario', history: 'storico'};
 const view = () => { const h = location.hash.slice(1); return OLD[h] || (VIEWS.includes(h) ? h : 'oggi'); };
@@ -19,7 +20,7 @@ function home() {
   $('hNote').innerHTML = n.map(x => `<li><button class="plain" data-ned="${esc(x.id)}" style="font-weight:600;overflow-wrap:anywhere">${esc(note.split(x.text)[0])}</button></li>`).join('') || '<li>Ancora nessuna nota.</li>';
 }
 function refresh() {
-  home(); fare.render(); sport.render(); ciclo.render(); note.render(); diario.refresh();
+  home(); fare.render(); sport.render(); ciclo.render(); note.render(); finanze.render(); diario.refresh();
   $('last').textContent = data.lastBackup ? 'Ultimo backup: ' + fday(data.lastBackup) : 'Nessun backup salvato finora.';
   const un = Object.keys(KINDS).flatMap(k => data[k]).filter(e => e.updated > data.lastBackup);
   $('remind').hidden = view() === 'backup' || !un.length || Date.now() - (data.lastBackup || un.reduce((m, e) => Math.min(m, e.updated), Infinity)) < 7 * DAY;
@@ -39,8 +40,8 @@ addEventListener('storage', () => { load(); refresh(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); refresh(); } });
 document.addEventListener('click', e => { const g = e.target.closest?.('[data-go]'); if (g) go(g.dataset.go); });
 
-$('backup').onclick = async () => { load(); const t = Date.now(); if (await saveFile('heyme-backup-' + today() + '.json', exportAll(), 'application/json')) { load(); if (store({lastBackup: t})) toast('Backup inviato al dispositivo. Controlla che sia tra i tuoi file.'); } };
-$('copyBackup').onclick = () => { load(); copy(exportAll(), 'Backup copiato. Incollalo in un posto privato.'); };
+$('backup').onclick = async () => { if (!finanze.guard()) return; load(); const t = Date.now(); if (await saveFile('heyme-backup-' + today() + '.json', exportAll(), 'application/json')) { load(); if (store({lastBackup: t})) toast('Backup inviato al dispositivo. Controlla che sia tra i tuoi file.'); } };
+$('copyBackup').onclick = () => { if (!finanze.guard()) return; load(); copy(exportAll(), 'Backup copiato. Incollalo in un posto privato.'); };
 function restore(t) {
   const n = importAll(t);
   if (n === -2) return false;
@@ -50,7 +51,7 @@ function restore(t) {
 $('file').onchange = async () => { const f = $('file').files[0]; if (!f) return; try { restore(await f.text()); } catch { toast('Non riesco a leggere quel file'); } $('file').value = ''; };
 $('restore').onclick = () => { if (restore($('paste').value)) $('paste').value = ''; };
 $('wipe').onclick = () => ask(true); $('wipeNo').onclick = () => ask(false);
-$('wipeYes').onclick = () => { ask(false); if (wipe()) { for (const m of [fare, sport, ciclo, note, diario]) m.reset(); toast('Tutti i dati eliminati'); } };
+$('wipeYes').onclick = () => { ask(false); if (wipe()) { for (const m of [fare, sport, ciclo, note, finanze, diario]) m.reset(); toast('Tutti i dati eliminati'); } };
 show();
 navigator.storage?.persist?.().catch(() => {});
 

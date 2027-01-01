@@ -38,6 +38,13 @@ export const KINDS = {
     dom: Number.isInteger(e.dom) && e.dom > 0 && e.dom < 32 ? e.dom : null, done: ts(e.done, null), created: ts(e.created, 0)} : null,
   workouts: e => day(e.day) ? {...base(e), day: e.day, type: str(e.type), min: pos(e.min), km: pos(e.km), eff: rate(e.eff), note: str(e.note), created: ts(e.created, 0),
     ex: (Array.isArray(e.ex) ? e.ex : []).filter(x => x && str(x.name)).map(x => ({name: x.name, sets: pos(x.sets), reps: pos(x.reps), kg: pos(x.kg)}))} : null,
+  // Money: movements, the budget, and the rules that sort movements into categories.
+  fin: e => day(e.day) && Number.isFinite(e.amt) && e.amt && Math.abs(e.amt) < 1e8 ? {...base(e), day: e.day, amt: e.amt, op: str(e.op), det: str(e.det), bcat: str(e.bcat), note: str(e.note), cat: str(e.cat), src: ['cash', 'hand'].includes(e.src) ? e.src : 'bank'} : null,
+  finset(e) {
+    const cats = (Array.isArray(e.cats) ? e.cats : []).filter(c => c && str(c.id) && str(c.name)).map(c => ({id: c.id, name: c.name, icon: str(c.icon), kind: ['save', 'year'].includes(c.kind) ? c.kind : 'spend', budget: pos(c.budget) || 0}));
+    return e.id === 'fin' && cats.length ? {id: 'fin', updated: ts(e.updated, 0), start: Number.isInteger(e.start) && e.start > 0 && e.start < 32 ? e.start : 27, cats} : null;
+  },
+  finrule: e => str(e.text).trim() && str(e.cat) ? {...base(e), text: e.text, cat: e.cat, on: e.on === 'bcat' ? 'bcat' : 'text', sign: e.sign === 'in' ? 'in' : 'out', cash: e.cash === true, mine: e.mine === true, n: Number.isFinite(e.n) ? e.n : 0} : null,
   notes: e => str(e.text) ? {...base(e), text: e.text, col: [0, 1, 2, 3].includes(e.col) ? e.col : 0, pin: e.pin === true, created: ts(e.created, 0)} : null,
 };
 const cleanAll = (k, a) => (Array.isArray(a) ? a : []).filter(e => e && typeof e === 'object').map(KINDS[k]).filter(Boolean);
@@ -45,9 +52,9 @@ const cleanAll = (k, a) => (Array.isArray(a) ? a : []).filter(e => e && typeof e
 // The diary keeps the key and shape it had before the other sections existed.
 const K_ABC = 'abc-log-v1', K_MAIN = 'mmle-v1';
 export const K_DRAFT = 'abc-log-draft', K_UI = 'mmle-draft';
-const MAIN = ['todos', 'workouts', 'notes', 'cycle', 'prefs'];   // every kind but the diary
+const MAIN = ['todos', 'workouts', 'notes', 'cycle', 'prefs', 'fin', 'finset', 'finrule'];   // every kind but the diary
 const pick = o => Object.fromEntries(MAIN.map(k => [k, o[k]]));
-const EMPTY = {entries: [], todos: [], workouts: [], notes: [], cycle: [], prefs: [], lastBackup: 0};
+const EMPTY = {entries: [], todos: [], workouts: [], notes: [], cycle: [], prefs: [], fin: [], finset: [], finrule: [], lastBackup: 0};
 export let data = EMPTY;
 export let mem = false;
 let onChange = () => {};
