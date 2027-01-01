@@ -74,7 +74,7 @@ main>.todo,ul.big-l>.todo{border-bottom:1px solid var(--line)}
 .cal{background:#000;color:var(--ink);border-radius:14px;padding:12px;max-width:520px}.cal .top button{width:44px;padding:0;font-size:24px;line-height:1}.cal :focus-visible{outline-color:#fff}
 #cGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin-top:10px}#cGrid b{font-size:14px;color:var(--soft)}
 #cGrid button{padding:0;border:2px solid transparent;border-radius:50%;aspect-ratio:1;min-height:0;position:relative;color:var(--ink);background:none}#cGrid button:disabled{cursor:default;color:var(--soft)}
-#cGrid .f1,.key .f1{background:#4a2229}#cGrid .f2{background:#8d4350;color:#fff}#cGrid .f3,#cGrid .f5,.key .f3{background:#C75F71;color:#000}#cGrid .f4{background:#F0B8B8;color:#000}
+#cGrid .per,.key .per{background:#C75F71;color:#000}.perb{margin-top:16px;min-width:200px;min-height:52px;font-size:18px}.perb[aria-pressed=true]{background:#C75F71;color:#000;border-color:#C75F71}
 #cGrid .est,.key .est{border:2px dashed #C75F71}#cGrid .now{text-decoration:underline;text-underline-offset:3px;font-weight:800}#cGrid [aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
 #cGrid i{position:absolute;left:calc(50% - 3px);bottom:12%;width:6px;height:6px;border-radius:50%;background:var(--c);outline:1px solid #000}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px}.key span{display:flex;align-items:center;gap:6px}.key i{width:16px;height:16px;border-radius:50%}.key .dot{width:8px;height:8px;background:var(--c)}
@@ -82,3 +82,4 @@ main>.todo,ul.big-l>.todo{border-bottom:1px solid var(--line)}
 .bar{display:grid;grid-template-columns:112px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:5px 0;font-size:15px}.bar i{display:block;height:18px;border-radius:9px;background:var(--d);overflow:hidden}.bar u{display:block;height:100%;background:var(--a)}.bar>b{text-align:right}
 html{scroll-padding-bottom:150px}
 #quick button{flex:none}.bar span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:8px 16px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--btnink)}

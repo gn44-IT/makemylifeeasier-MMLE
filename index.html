@@ -56,12 +56,13 @@
 <main id="v-ciclo" hidden>
  <div class="pad sec s-ciclo"><h1>Ciclo</h1><p id="cHead" style="font-size:24px;font-weight:800;line-height:1.15;margin-bottom:4px"></p><p id="cNext" style="font-weight:600;margin-bottom:16px"></p>
   <div class="cal"><div class="top"><button type="button" id="cPrev" aria-label="Mese precedente">‹</button><b id="cMonth" aria-live="polite"></b><button type="button" id="cFwd" aria-label="Mese successivo">›</button></div><div id="cGrid"></div>
-  <div class="key"><span><i class="f3"></i>registrate</span><span><i class="est"></i>stimate</span><span><i class="dot"></i>sintomi o note</span></div></div></div>
+  <div class="key"><span><i class="per"></i>registrate</span><span><i class="est"></i>stimate</span><span><i class="dot"></i>sintomi o note</span></div></div></div>
  <div class="pad" id="cDayForm"><div class="top"><h2 id="cDay" style="margin:0"></h2><button class="mini" id="cToday">Oggi</button></div><p style="margin:4px 0 0">Tocca un giorno del calendario. Ogni scelta si salva da sola.</p>
-  <div class="lab sub">Flusso</div><div class="chips" id="cFlow"></div>
+  <button id="cPerB" class="perb">Mestruazioni</button>
   <div class="lab sub">Sintomi</div><div class="chips" id="cSym"></div>
   <div class="lab sub">Umore ed energia</div><div class="chips" id="cMood"></div>
   <label class="lab sub" for="cNote">Note</label><textarea id="cNote"></textarea></div>
+ <div class="pad"><h2>Promemoria</h2><p id="cRemT"></p><div id="cRem"><div class="row"><a class="btn" id="cGoo" target="_blank" rel="noopener">Aggiungi a Google Calendar</a><button id="cIcs">Altro calendario</button></div><p style="font-size:14px;color:var(--soft);margin-top:10px">Nel calendario tocca Salva e controlla che la notifica sia attiva. Il titolo non nomina il ciclo. Se la stima cambia, elimina il vecchio promemoria e aggiungine uno nuovo.</p></div></div>
  <div class="pad"><div id="cStats"></div>
   <form id="cPrefs" autocomplete="off"><h2 class="gh">Durate abituali</h2><p>Si usano finché non ci sono abbastanza cicli registrati per fare una media.</p><div class="two" style="max-width:420px"><div><label for="cLen">Ciclo, giorni</label><input id="cLen" inputmode="numeric"></div><div><label for="cPer">Mestruazioni, giorni</label><input id="cPer" inputmode="numeric"></div></div><button style="margin-top:12px">Salva durate</button></form>
   <p style="margin-top:26px;color:var(--soft)">Le date future sono stime basate sulle medie, non un metodo contraccettivo né un parere medico.</p></div>
