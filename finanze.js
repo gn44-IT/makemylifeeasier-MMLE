@@ -60,6 +60,10 @@ $('fNewPin').onclick = () => { localStorage.removeItem(K_PIN); lock(); };
 
 // --- Sorting movements into categories. Worked out each time, so a new rule also applies to the past.
 const norm = s => s.toLowerCase().replace(/\s+/g, ' ');
+// Last resort, also without a budget file: common words in the category given by the bank.
+const GUESS = [[/stipend/, 'stip', 1], [/supermercat|alimentar/, 'spesa'], [/ristorant/, 'fuori'], [/farmac|medic|clinic/, 'salute'], [/viagg|vacanz|treno|aereo/, 'viaggi'], [/carburant|veicol|trasport|parchegg/, 'auto'],
+  [/spettacol|musei|sport/, 'svago'], [/abbigliament|tempo libero|tecnolog|informatic|arredament|regal|libri/, 'shop'], [/investiment|risparmi/, 'risp'], [/utenz|energia|affitt|mutu/, 'casa'], [/impost|tass|commission/, 'altro']];
+const guess = (t, b, ids) => GUESS.find(([re, c, pay]) => !!pay === t.amt > 0 && ids.has(c) && re.test(b))?.[1];
 let memo = {};
 function sorted() {
   if (memo.fin === data.fin && memo.rule === data.finrule && memo.set === data.finset) return memo.out;
@@ -69,7 +73,7 @@ function sorted() {
     if (t.cat && ids.has(t.cat)) return {...t, c: t.cat};
     const all = norm(t.op + ' ' + t.det), b = norm(t.bcat);
     const r = rules.find(r => (r.sign === 'in') === t.amt > 0 && (r.on === 'bcat' ? b === r.text : all.includes(r.text)));
-    return {...t, c: r ? r.cat : t.amt > 0 ? 'in' : 'todo', cash: !!r?.cash};
+    return {...t, c: r ? r.cat : guess(t, b, ids) || (t.amt > 0 ? 'in' : 'todo'), cash: !!r?.cash};
   }).sort((x, y) => x.day < y.day ? 1 : x.day > y.day ? -1 : 0);
   memo = {fin: data.fin, rule: data.finrule, set: data.finset, out};
   return out;
@@ -150,7 +154,7 @@ export function render() {
   $('fTop').innerHTML = `<div class="top fnav"><button data-fper="${i - 1}" aria-label="Mese precedente"${!oldest || p.from <= oldest ? ' disabled' : ''}>‹</button><div><b>${p.name}</b><small>${dm(p.from)} – ${dm(p.to)}</small></div><button data-fper="${i + 1}" aria-label="Mese successivo"${i >= now ? ' disabled' : ''}>›</button></div>
    ${budget ? `<p class="fbig">${eur(Math.abs(left), 0)}</p><p>${left < 0 ? 'oltre il budget' : i === now ? `da spendere, circa ${eur(Math.max(0, left / days), 0)} al giorno per ${days === 1 ? '1 giorno' : days + ' giorni'}` : 'avanzati'}</p>` : '<p style="font-weight:800">Il budget non c’è ancora.</p>'}
    ${pay || extra ? `<p>${pay ? `Stipendio ${eur(pay)}` : ''}${pay && extra ? ', ' : ''}${extra ? `altre entrate ${eur(extra)}` : ''}</p>` : ''}`;
-  // Without sorting rules every movement ends up here: ask for the budget file first, and keep the list closed.
+  // Without sorting rules many movements end up here: ask for the budget file first, and keep the list closed.
   const bare = !data.finrule.length, nTodo = todo.length - Math.max(0, todo.filter(isRound).length - 1);
   $('fMiss').hidden = !bare;
   $('fTodo').innerHTML = !todo.length ? '' : bare ? `<details${$('fTodo').querySelector('details')?.open ? ' open' : ''}><summary class="gh">Da sistemare (${nTodo})</summary><ul>${txRows(todo)}</ul></details>` :

@@ -64,4 +64,10 @@ if (ios && !standalone && !hide) inst('Prima di iniziare a scrivere, installa lâ
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if (!hide) { inst('Puoi installare HeyMe come app, e usarlo anche senza internet.'); $('instBtn').hidden = false; } });
 $('instBtn').onclick = async () => { $('inst').hidden = true; await prompt?.prompt(); prompt = null; };
 $('instNo').onclick = () => { $('inst').hidden = true; try { localStorage.setItem('abc-log-noinstall', '1'); } catch {} };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker, had = !!sw.controller;
+  sw.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r?.update().catch(() => {}); })).catch(() => {});
+  // A new version has just been downloaded: offer it now instead of at the next start.
+  sw.addEventListener('controllerchange', () => { if (had) $('upd').hidden = false; });
+  $('updBtn').onclick = () => location.reload();
+}

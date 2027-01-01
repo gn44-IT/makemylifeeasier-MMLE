@@ -12,6 +12,7 @@
 </head><body>
 <div id="warn" class="pad note" role="alert" hidden><p></p></div>
 <div id="inst" class="pad note" hidden><div class="top"><p></p><div class="row"><button id="instBtn" hidden>Installa</button><button id="instNo">Chiudi</button></div></div></div>
+<div id="upd" class="pad note" role="status" hidden><div class="top"><p>È pronta una nuova versione di HeyMe.</p><button id="updBtn">Aggiorna</button></div></div>
 <div id="remind" class="pad note" hidden><div class="top"><p>Hai dati che non sono ancora in un backup.</p><button data-go="backup">Fai il backup</button></div></div>
 
 <main id="v-oggi">
@@ -64,7 +65,7 @@
    <form id="fAdd" autocomplete="off" hidden><div class="two"><div><label for="fAmt">Quanto, €</label><input id="fAmt" inputmode="decimal"></div><div><label for="fDay">Giorno</label><input id="fDay" type="date"></div></div>
     <div class="f"><label for="fCat">Categoria</label><select id="fCat"></select></div><div class="f"><label for="fNote">Per cosa (facoltativo)</label><input id="fNote"></div>
     <label class="chk"><input id="fCash" type="checkbox" checked> Pagata in contanti</label><button class="main">Salva spesa</button></form></div>
-  <div class="pad" id="fMiss" hidden><h2>Importa il file del budget</h2><p>Contiene gli importi e le regole per dividere i movimenti. Senza, finiscono tutti in “Da sistemare” e contano come spese.</p><label class="btn2 main2">Importa budget<input id="fImp" type="file" accept=".json,application/json"></label></div>
+  <div class="pad" id="fMiss" hidden><h2>Importa il file del budget</h2><p>Contiene gli importi e le regole per dividere i movimenti. Senza, l’app usa solo la categoria della banca e molti restano in “Da sistemare”. Se hai già caricato l’Excel, non serve rifarlo.</p><label class="btn2 main2">Importa budget<input id="fImp" type="file"></label></div>
   <div class="pad" id="fTodo"></div><div class="pad" id="fBars"></div><div class="pad" id="fOther"></div>
   <div class="pad"><details><summary class="gh">Modifica il budget</summary><div id="fSetup"></div></details>
    <h2 class="gh">PIN e privacy</h2><p>L’Excel viene letto su questo telefono e non viene inviato a nessuno. Il PIN nasconde la sezione, ma non cifra i dati: tieni anche il blocco schermo del telefono.</p><div class="row"><button id="fLockNow">Blocca adesso</button><button id="fNewPin">Cambia PIN</button></div></div>
